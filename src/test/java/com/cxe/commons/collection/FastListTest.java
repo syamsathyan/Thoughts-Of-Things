@@ -52,7 +52,7 @@ public class FastListTest {
     @Test
     public void testAddRemove() {
         System.out.println("Add");
-        FastFixedSet set = new FastFixedSet(1);
+        FastFixedList set = new FastFixedList(1);
         String value = "V";
         set.add(value);
         assertTrue(set.size() == 1);
@@ -66,7 +66,7 @@ public class FastListTest {
         System.out.println("AddALot");
         long begin = System.nanoTime();
         int count = 100000;
-        FastFixedSet set = new FastFixedSet(count);
+        FastFixedList set = new FastFixedList(count);
         for (int i = 0; i < count; i++) {
             set.add(i);
         }
