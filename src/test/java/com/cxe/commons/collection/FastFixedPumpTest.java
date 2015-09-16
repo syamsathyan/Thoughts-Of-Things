@@ -77,7 +77,6 @@ public class FastFixedPumpTest {
         System.out.println("Time Taken:" + timeTaken);
     }
 
-    //TODO work on why pump is not pumping out last remnansts issue
     @Test
     public void test_Pumping() {
         int count = 4;
@@ -102,7 +101,6 @@ public class FastFixedPumpTest {
         System.out.println("Pumped 3: " + pumped3.length + ":" + Arrays.toString(pumped3));
     }
 
-    //TODO work on why pump is not pumping out last remnansts issue
     @Test
     public void test_Pumping_with_Container() {
         int count = 6;
@@ -173,7 +171,6 @@ public class FastFixedPumpTest {
     }
 
 
-    //TODO work on why pump is not pumping out last remnansts issue
     @Test
     public void test_Pumping_lastDrop() {
         int count = 4;
