@@ -1,3 +1,18 @@
+Human Continuum
+===================
+#### Preserving and advancing humanity across generations.
+
+> This is a Humanitarian Project for safety and related Human protocols only.
+
+Human Continuum is the new home of the Thoughts-Of-Things project. For now it is hosted by
+[@syamsathyan](https://github.com/syamsathyan) in the original
+[Thoughts-Of-Things](https://github.com/syamsathyan/Thoughts-Of-Things) repository, so the full
+history of the project is kept.
+
+* The Java package is now `org.humancontinuum.tot.commons` (previously `com.flifi.tot.commons`).
+* The Maven `groupId` is now `org.humancontinuum.tot` (previously `com.flifi.tot`).
+* The artifact name `tot-commons` stays the same.
+
 Thoughts-Of-Things (ToT Commons)
 ===================
 #### A set of commonly used highly optimized routines, classes and functions.
@@ -20,6 +35,99 @@ Thoughts-Of-Things (ToT Commons)
 14. **FastFixedList** - List implementation with no growth / resize factors, you initialize a size and it stays, can be reset and reused, offers blazing speeds since hash is not used for object storage and retrieval, see below speed tests comparing with ArrayList
 15. **WeakConcurrentHashMap** - Map Solution which stores entries only for a specific amount of time, and then expires after that time
 16. **LRUHashMap** - Concurrent Map implementation with LeastRecentlyUsed algorithm based eviction to make room for items beyond the initial size
+
+Requirements
+=====
+* JDK 17 or newer
+* Maven 3.6.3 or newer (a Maven wrapper is included: `./mvnw`)
+* No runtime dependencies. JUnit 4.13.2 is used for tests only.
+
+Build
+=====
+> This is a Humanitarian Project for safety and related Human protocols only.
+
+```
+./mvnw clean verify
+```
+The jar is created at `target/tot-commons-<version>.jar`.
+Note: `HttpHelperTest` calls real servers (google.com, httpbin.org). When they can't be reached, those tests are skipped, and each one is capped at 15 seconds. Surefire is configured with `testFailureIgnore`, so test failures do not fail the build.
+
+Install locally
+=====
+> This is a Humanitarian Project for safety and related Human protocols only.
+
+```
+./mvnw clean install
+```
+```xml
+<dependency>
+    <groupId>org.humancontinuum.tot</groupId>
+    <artifactId>tot-commons</artifactId>
+    <version>3.6.1</version>
+</dependency>
+```
+
+Package layout
+=====
+All classes live under `org.humancontinuum.tot.commons`.
+
+| Package | Contents |
+|---|---|
+| `collection` | `FastFixedPump`, `CyclicFixedPump`, `FastFixedSet`, `FastFixedList`, `LRUHashMap`, `WeakConcurrentHashMap`, `NoHashMap` |
+| `shuffle` | `Sattolo` |
+| `util` | `ByteUtils`, `StringUtils`, `MathUtils`, `DateUtils`, `HashUtils`, `UUIDUtils`, `BigIntegerUtils`, `BaseGUIDGenerator`, `ImageUtils` |
+| `io` | `LocalFileHelper`, `StreamHelper` |
+| `http` | `HttpHelper` |
+| `command` | `SystemCommandExecutor`, `ThreadedStreamHandler` |
+| `graph`, `ai`, `ai.nn` | Experimental graph, thought and small neural network classes (`Vertex`, `Edge`, `Neuron`, `ThoughtFactory`, `NeuralNetwork`, `Matrix`). See [AI.md](AI.md). |
+
+Usage
+=====
+The examples below use constructors and methods that exist in the source. See the tests in `src/test/java` for more.
+
+##### Fixed size collections
+`FastFixedSet` and `FastFixedList` take a fixed size at construction and never grow.
+```java
+FastFixedSet<String> set = new FastFixedSet<>(100000);
+set.add("a");
+set.contains("a");
+set.clear(); // reuse the same instance
+```
+
+##### Pumps
+`FastFixedPump` and `CyclicFixedPump` are constructed with a total size and a pumping volume (the number of elements taken per `pump()` call).
+```java
+FastFixedPump<String> pump = new FastFixedPump<>(10, 5);
+// add up to 10 elements, then
+Object[] batch = pump.pump(); // takes up to 5 elements
+```
+
+##### Expiring and LRU maps
+```java
+// entries expire 5 seconds after being put
+WeakConcurrentHashMap<String, String> weak = new WeakConcurrentHashMap<>(5000);
+weak.put("k", "v");
+weak.quitMap(); // stop the expiry thread when done
+
+// evicts the least recently used entry beyond the given size
+LRUHashMap<Integer, Integer> lru = new LRUHashMap<>(1000);
+```
+
+##### Sattolo shuffle
+```java
+String[] a = {"S", "O", "Y", "A"};
+Sattolo.cycle(a); // produces a cyclic permutation, no element stays in place
+```
+
+Contributing
+=====
+1. Fork the repo and create a branch.
+2. Run `./mvnw clean verify` before opening a pull request.
+3. Keep new classes dependency free.
+
+License
+=====
+Apache License 2.0, see [LICENSE](LICENSE).
 
 Test Results
 =====
