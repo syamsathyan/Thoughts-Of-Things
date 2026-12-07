@@ -9,10 +9,6 @@ Human Continuum is the new home of the Thoughts-Of-Things project. For now it is
 [Thoughts-Of-Things](https://github.com/syamsathyan/Thoughts-Of-Things) repository, so the full
 history of the project is kept.
 
-* The Java package is now `org.humancontinuum.tot.commons` (previously `com.flifi.tot.commons`).
-* The Maven `groupId` is now `org.humancontinuum.tot` (previously `com.flifi.tot`).
-* The artifact name `tot-commons` stays the same.
-
 Thoughts-Of-Things (ToT Commons)
 ===================
 #### A set of commonly used highly optimized routines, classes and functions.
@@ -155,75 +151,5 @@ FastFixedList
     
 Sattolo Shuffle
 ------------
-###### Shuffle loop => Seed = 'SOYA'
-    String[] a = {"S", "O", "Y", "A"};  
-    String[] originalBackup = {"S", "O", "Y", "A"};  
-    Sattolo.cycle(a);  
-    while(!Arrays.deepEquals(originalBackup, a)) {
-     System.out.println(Arrays.toString(a));  
-     Sattolo.cycle(a);  
-    }  
-###### Shuffle loop result
-[Y, A, O, S]  
-[O, S, A, Y]   
-[S, Y, O, A]  
-[A, O, S, Y]  
-[Y, A, O, S]  
-[S, Y, A, O]  
-[O, A, S, Y]  
-[Y, S, O, A]  
-[S, O, A, Y]  
-[A, S, Y, O]  
-[Y, O, S, A]  
-[A, Y, O, S]  
-[Y, O, S, A]  
-[A, S, Y, O]  
-[S, O, A, Y]  
-[Y, A, S, O]  
-[O, S, Y, A]  
-[S, Y, A, O]  
-[O, S, Y, A]  
-[Y, A, S, O]  
-[S, O, A, Y]  
-[A, Y, O, S]  
-[O, S, Y, A]  
-[A, Y, O, S]  
-[O, S, Y, A]  
-[A, O, S, Y]  
-[O, S, Y, A]  
-[Y, O, A, S]  
-[A, Y, S, O]  
-[O, A, Y, S]  
-[S, O, A, Y]  
-[Y, A, S, O]  
-[S, O, A, Y]  
-[Y, A, S, O]  
-[O, Y, A, S]  
-[Y, S, O, A]  
-[S, A, Y, O]   
-[O, S, A, Y]  
-[Y, A, O, S]   
-[O, Y, S, A]  
-[Y, S, A, O]  
-[O, A, Y, S]  
-[Y, O, S, A]  
-[A, Y, O, S]  
-[O, S, Y, A]  
-[S, A, O, Y]  
-[A, Y, S, O]  
-[Y, S, O, A]  
-[S, O, A, Y]  
-[A, S, Y, O]  
-[Y, O, S, A]  
-[O, A, Y, S]  
-[S, O, A, Y]  
-[Y, S, O, A]  
-[S, O, A, Y]  
-[O, Y, S, A]  
-[Y, A, O, S]  
-[O, S, A, Y]  
-[A, Y, S, O]  
-[Y, S, O, A]  
-[S, A, Y, O]  
-[A, Y, O, S]  
-[Y, S, A, O]  
+Starting from seed `SOYA`, `Sattolo.cycle` is applied in a loop until the original order returns.
+See [SHUFFLE.md](SHUFFLE.md) for the code and the full list of results.
