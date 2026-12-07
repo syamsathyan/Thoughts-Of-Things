@@ -59,8 +59,16 @@ Install locally
 <dependency>
     <groupId>org.humancontinuum.tot</groupId>
     <artifactId>tot-commons</artifactId>
-    <version>3.6.1</version>
+    <version>4.0.0</version>
 </dependency>
+```
+
+Download
+=====
+The jar, a sources jar and a Javadoc jar are attached to each [GitHub Release](https://github.com/syamsathyan/Thoughts-Of-Things/releases).
+They are not published to a Maven repository yet, so to use them from Maven either run `./mvnw clean install` as shown above, or install the downloaded jar:
+```
+mvn install:install-file -Dfile=tot-commons-4.0.0.jar -DgroupId=org.humancontinuum.tot -DartifactId=tot-commons -Dversion=4.0.0 -Dpackaging=jar
 ```
 
 Package layout

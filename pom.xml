@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>org.humancontinuum.tot</groupId>
     <artifactId>tot-commons</artifactId>
-    <version>3.6.1</version>
+    <version>4.0.0</version>
     <packaging>jar</packaging>
     <name>Thoughts-Of-Things</name>
     <description>This is a Humanitarian Project for safety and related Human protocols only.</description>
