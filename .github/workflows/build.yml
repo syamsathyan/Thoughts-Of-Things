@@ -1,0 +1,40 @@
+name: Build
+
+on:
+  push:
+    branches: [master]
+    tags: ['v*']
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Java ${{ matrix.java }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 17 is the minimum supported version, 21 and 25 are the newer LTS releases
+        java: ['17', '21', '25']
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+
+      # Fail the build on test failures (local builds ignore them, see pom.xml)
+      - name: Build and test
+        run: mvn -B -ntp clean verify -Dmaven.test.failure.ignore=false
+
+      - name: Upload jar
+        if: matrix.java == '17'
+        uses: actions/upload-artifact@v7
+        with:
+          name: tot-commons-jar
+          path: target/tot-commons-*.jar

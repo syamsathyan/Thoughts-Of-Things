@@ -86,3 +86,10 @@ crashlytics.properties
 crashlytics-build.properties
 
 
+
+### Test output
+# LocalFileHelperTest writes year/month folders (e.g. 2026/12/) into the project root
+/[0-9][0-9][0-9][0-9]/
+
+### macOS
+.DS_Store
