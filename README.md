@@ -34,7 +34,7 @@ Thoughts-Of-Things (ToT Commons)
 
 Requirements
 =====
-* JDK 22 or newer. The `math.Vector` class uses the JDK Vector API, an incubator module, so code that loads it must be compiled and run with `--add-modules jdk.incubator.vector`.
+* JDK 22 or newer (from 5.0.0; 4.x needs JDK 17). The `math.DenseVector` class uses the JDK Vector API, an incubator module, so code that loads it must be compiled and run with `--add-modules jdk.incubator.vector`.
 * Maven 3.6.3 or newer (a Maven wrapper is included: `./mvnw`)
 * No runtime dependencies. JUnit 4.13.2 is used for tests only.
 
