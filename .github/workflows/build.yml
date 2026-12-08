@@ -17,8 +17,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # 17 is the minimum supported version, 21 and 25 are the newer LTS releases
-        java: ['17', '21', '25']
+        # 22 is the minimum supported version (Vector API incubator module), 25 is the newer LTS release
+        java: ['22', '25']
     steps:
       - uses: actions/checkout@v7
 
@@ -33,7 +33,7 @@ jobs:
         run: mvn -B -ntp clean verify -Dmaven.test.failure.ignore=false
 
       - name: Upload jar
-        if: matrix.java == '17'
+        if: matrix.java == '22'
         uses: actions/upload-artifact@v7
         with:
           name: tot-commons-jar

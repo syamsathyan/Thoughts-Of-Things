@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>org.humancontinuum.tot</groupId>
     <artifactId>tot-commons</artifactId>
-    <version>4.0.0</version>
+    <version>4.1.0-SNAPSHOT</version>
     <packaging>jar</packaging>
     <name>Thoughts-Of-Things</name>
     <description>This is a Humanitarian Project for safety and related Human protocols only.</description>
@@ -20,9 +20,10 @@
     </prerequisites>
     <properties>
         <maven-enforcer-plugin.version>3.5.0</maven-enforcer-plugin.version>
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
-        <java.version>17</java.version>
+        <!-- source and target, not release: the javac release option cannot see incubator modules such as jdk.incubator.vector -->
+        <maven.compiler.source>22</maven.compiler.source>
+        <maven.compiler.target>22</maven.compiler.target>
+        <java.version>22</java.version>
         <!-- Local builds keep going when tests fail. CI sets -Dmaven.test.failure.ignore=false. -->
         <maven.test.failure.ignore>true</maven.test.failure.ignore>
     </properties>
@@ -36,6 +37,18 @@
                     <version>3.5.2</version>
                     <configuration>
                         <testFailureIgnore>${maven.test.failure.ignore}</testFailureIgnore>
+                        <argLine>--add-modules jdk.incubator.vector</argLine>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.13.0</version>
+                    <configuration>
+                        <compilerArgs>
+                            <arg>--add-modules</arg>
+                            <arg>jdk.incubator.vector</arg>
+                        </compilerArgs>
                     </configuration>
                 </plugin>
                 <plugin>
