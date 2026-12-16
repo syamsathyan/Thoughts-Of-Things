@@ -4,10 +4,14 @@ Life-Continuum
 
 > This is a Humanitarian Project for safety and related Human protocols only.
 
-Life-Continuum is the new home of the Thoughts-Of-Things project. For now it is hosted by
+Thoughts-Of-Things is part of [Life-Continuum](https://github.com/Life-Continuum). For now it is hosted by
 [@syamsathyan](https://github.com/syamsathyan) in the original
 [Thoughts-Of-Things](https://github.com/syamsathyan/Thoughts-Of-Things) repository, so the full
 history of the project is kept.
+
+Related projects:
+* [Humano](https://github.com/Life-Continuum/Humano): a local language model that checks software terms against the Life-Continuum Terms. It uses this library.
+* [Life-Continuum Terms](https://github.com/Life-Continuum/life-continuum-terms): model terms for human data privacy, the reference of a compliance framework.
 
 Version 5.0.0 changes the Java package and Maven group id from `org.humancontinuum` to `org.lifecontinuum`, and needs JDK 22. Releases up to 4.0.0 keep the old names.
 
@@ -33,6 +37,7 @@ Thoughts-Of-Things (ToT Commons)
 14. **FastFixedList** - List implementation with no growth / resize factors, you initialize a size and it stays, can be reset and reused, offers blazing speeds since hash is not used for object storage and retrieval, see below speed tests comparing with ArrayList
 15. **WeakConcurrentHashMap** - Map Solution which stores entries only for a specific amount of time, and then expires after that time
 16. **LRUHashMap** - Concurrent Map implementation with LeastRecentlyUsed algorithm based eviction to make room for items beyond the initial size
+17. **DenseVector** - Immutable float vector for embeddings and model inputs, with dot product, norm, cosine similarity and basic arithmetic. Uses the JDK Vector API (SIMD) and rejects NaN, infinite values and mismatched dimensions.
 
 Requirements
 =====
@@ -80,6 +85,7 @@ All classes live under `org.lifecontinuum.tot.commons`.
 | Package | Contents |
 |---|---|
 | `collection` | `FastFixedPump`, `CyclicFixedPump`, `FastFixedSet`, `FastFixedList`, `LRUHashMap`, `WeakConcurrentHashMap`, `NoHashMap` |
+| `math` | `DenseVector` (needs `--add-modules jdk.incubator.vector`) |
 | `shuffle` | `Sattolo` |
 | `util` | `ByteUtils`, `StringUtils`, `MathUtils`, `DateUtils`, `HashUtils`, `UUIDUtils`, `BigIntegerUtils`, `BaseGUIDGenerator`, `ImageUtils` |
 | `io` | `LocalFileHelper`, `StreamHelper` |
@@ -119,6 +125,16 @@ weak.quitMap(); // stop the expiry thread when done
 LRUHashMap<Integer, Integer> lru = new LRUHashMap<>(1000);
 ```
 
+##### Dense vectors
+`DenseVector` is immutable, so every operation returns a new vector. Run with `--add-modules jdk.incubator.vector`.
+```java
+DenseVector a = DenseVector.of(1f, 2f, 3f);
+DenseVector b = DenseVector.of(4f, 5f, 6f);
+double dot = a.dot(b);                    // 32.0
+double cos = a.cosineSimilarity(b);       // between -1 and 1, 0 if either is the zero vector
+DenseVector unit = a.normalize();         // length 1, throws on the zero vector
+```
+
 ##### Sattolo shuffle
 ```java
 String[] a = {"S", "O", "Y", "A"};
@@ -134,6 +150,8 @@ Contributing
 License
 =====
 Apache License 2.0, see [LICENSE](LICENSE).
+
+The [Life-Continuum Terms](https://github.com/Life-Continuum/life-continuum-terms) are not a license and do not restrict the use of this library.
 
 Test Results
 =====
