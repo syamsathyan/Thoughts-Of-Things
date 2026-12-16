@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>org.lifecontinuum.tot</groupId>
     <artifactId>tot-commons</artifactId>
-    <version>5.0.0-SNAPSHOT</version>
+    <version>5.1.0</version>
     <packaging>jar</packaging>
     <name>Thoughts-Of-Things</name>
     <description>This is a Humanitarian Project for safety and related Human protocols only.</description>
@@ -49,6 +49,19 @@
                             <arg>--add-modules</arg>
                             <arg>jdk.incubator.vector</arg>
                         </compilerArgs>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <!-- DenseVector imports the incubator module, so javadoc needs it too (used for the release javadoc jar) -->
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-javadoc-plugin</artifactId>
+                    <version>3.12.0</version>
+                    <configuration>
+                        <additionalOptions>
+                            <additionalOption>--add-modules</additionalOption>
+                            <additionalOption>jdk.incubator.vector</additionalOption>
+                        </additionalOptions>
+                        <doclint>none</doclint>
                     </configuration>
                 </plugin>
                 <plugin>

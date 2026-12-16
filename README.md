@@ -13,13 +13,13 @@ Related projects:
 * [Humano](https://github.com/Life-Continuum/Humano): a local language model that checks software terms against the Life-Continuum Terms. It uses this library.
 * [Life-Continuum Terms](https://github.com/Life-Continuum/life-continuum-terms): model terms for human data privacy, the reference of a compliance framework.
 
-Version 5.0.0 changes the Java package and Maven group id from `org.humancontinuum` to `org.lifecontinuum`, and needs JDK 22. Releases up to 4.0.0 keep the old names.
+Version 5.1.0 (the first release after 4.0.0) changes the Java package and Maven group id from `org.humancontinuum` to `org.lifecontinuum`, and needs JDK 22. Releases up to 4.0.0 keep the old names.
 
 Thoughts-Of-Things (ToT Commons)
 ===================
 #### A set of commonly used highly optimized routines, classes and functions.
-> Born out of our experiment's in Secure-IOT  
-> Mostly old school libs rewritten for Safe-IOT and DataScience labs with a prioritization on lightweight alternatives
+> Born out of our experiment's in IOT and AI  
+> Mostly old school libs rewritten for contrained devices as lightweight alternatives
 
 1. **FastFixedPump** - Fast Collection with ability to pump out (evict) fixed number of elements per access, threads safe and implemented for an IOT application where sensory data eviction required at periodic intervals as fixed parts
 2. **CyclicFixedPump** - Fast Collection with ability to pump (cycle) without emptying the contents
@@ -41,7 +41,7 @@ Thoughts-Of-Things (ToT Commons)
 
 Requirements
 =====
-* JDK 22 or newer (from 5.0.0; 4.x needs JDK 17). The `math.DenseVector` class uses the JDK Vector API, an incubator module, so code that loads it must be compiled and run with `--add-modules jdk.incubator.vector`.
+* JDK 22 or newer (from 5.1.0; 4.x needs JDK 17). The `math.DenseVector` class uses the JDK Vector API, an incubator module, so code that loads it must be compiled and run with `--add-modules jdk.incubator.vector`.
 * Maven 3.6.3 or newer (a Maven wrapper is included: `./mvnw`)
 * No runtime dependencies. JUnit 4.13.2 is used for tests only.
 
@@ -66,7 +66,7 @@ Install locally
 <dependency>
     <groupId>org.lifecontinuum.tot</groupId>
     <artifactId>tot-commons</artifactId>
-    <version>5.0.0-SNAPSHOT</version>
+    <version>5.1.0</version>
 </dependency>
 ```
 
@@ -75,7 +75,7 @@ Download
 The jar, a sources jar and a Javadoc jar are attached to each [GitHub Release](https://github.com/syamsathyan/Thoughts-Of-Things/releases).
 They are not published to a Maven repository yet, so to use them from Maven either run `./mvnw clean install` as shown above, or install the downloaded jar:
 ```
-mvn install:install-file -Dfile=tot-commons-4.0.0.jar -DgroupId=org.humancontinuum.tot -DartifactId=tot-commons -Dversion=4.0.0 -Dpackaging=jar
+mvn install:install-file -Dfile=tot-commons-5.1.0.jar -DgroupId=org.lifecontinuum.tot -DartifactId=tot-commons -Dversion=5.1.0 -Dpackaging=jar
 ```
 
 Package layout
