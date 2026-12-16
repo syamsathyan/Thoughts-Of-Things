@@ -6,8 +6,8 @@ The AI code lives in two packages:
 
 | Package | Classes | Purpose |
 |---|---|---|
-| `org.humancontinuum.tot.commons.ai.nn` | `NeuralNetwork`, `Matrix` | A small feed-forward neural network with one hidden layer, trained by backpropagation |
-| `org.humancontinuum.tot.commons.ai` | `Thought`, `Relation`, `ThoughtFactory` | An experimental word graph that links words from sentences into parent and child "thoughts" |
+| `org.lifecontinuum.tot.commons.ai.nn` | `NeuralNetwork`, `Matrix` | A small feed-forward neural network with one hidden layer, trained by backpropagation |
+| `org.lifecontinuum.tot.commons.ai` | `Thought`, `Relation`, `ThoughtFactory` | An experimental word graph that links words from sentences into parent and child "thoughts" |
 
 Both are experimental. They have no external dependencies.
 
@@ -60,7 +60,7 @@ nn.fit(X, Y, 50000);
 nn.predict(new double[]{1, 0}); // close to [1.0]
 nn.predict(new double[]{1, 1}); // close to [0.0]
 ```
-See `src/test/java/org/humancontinuum/tot/commons/ai/nn/NNTest.java`.
+See `src/test/java/org/lifecontinuum/tot/commons/ai/nn/NNTest.java`.
 
 #### Limitations
 * One hidden layer only, sigmoid activation only.

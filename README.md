@@ -1,13 +1,15 @@
-Human Continuum
+Life-Continuum
 ===================
-#### Preserving and advancing humanity across generations.
+#### Technology that preserves, protects and nurtures life.
 
 > This is a Humanitarian Project for safety and related Human protocols only.
 
-Human Continuum is the new home of the Thoughts-Of-Things project. For now it is hosted by
+Life-Continuum is the new home of the Thoughts-Of-Things project. For now it is hosted by
 [@syamsathyan](https://github.com/syamsathyan) in the original
 [Thoughts-Of-Things](https://github.com/syamsathyan/Thoughts-Of-Things) repository, so the full
 history of the project is kept.
+
+Version 5.0.0 changes the Java package and Maven group id from `org.humancontinuum` to `org.lifecontinuum`, and needs JDK 22. Releases up to 4.0.0 keep the old names.
 
 Thoughts-Of-Things (ToT Commons)
 ===================
@@ -57,9 +59,9 @@ Install locally
 ```
 ```xml
 <dependency>
-    <groupId>org.humancontinuum.tot</groupId>
+    <groupId>org.lifecontinuum.tot</groupId>
     <artifactId>tot-commons</artifactId>
-    <version>4.0.0</version>
+    <version>5.0.0-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -73,7 +75,7 @@ mvn install:install-file -Dfile=tot-commons-4.0.0.jar -DgroupId=org.humancontinu
 
 Package layout
 =====
-All classes live under `org.humancontinuum.tot.commons`.
+All classes live under `org.lifecontinuum.tot.commons`.
 
 | Package | Contents |
 |---|---|
