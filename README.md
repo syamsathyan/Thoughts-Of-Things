@@ -4,8 +4,7 @@ Life-Continuum
 
 > This is a Humanitarian Project for safety and related Human protocols only.
 
-Thoughts-Of-Things is part of [Life-Continuum](https://github.com/Life-Continuum). For now it is hosted by
-[@syamsathyan](https://github.com/syamsathyan).
+Thoughts-Of-Things is part of [Life-Continuum](https://github.com/Life-Continuum).
 
 Related projects:
 * [Humano](https://github.com/Life-Continuum/Humano): a local language model that checks software terms against the Life-Continuum Terms. It uses this library.
