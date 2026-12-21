@@ -5,15 +5,13 @@ Life-Continuum
 > This is a Humanitarian Project for safety and related Human protocols only.
 
 Thoughts-Of-Things is part of [Life-Continuum](https://github.com/Life-Continuum). For now it is hosted by
-[@syamsathyan](https://github.com/syamsathyan) in the original
-[Thoughts-Of-Things](https://github.com/syamsathyan/Thoughts-Of-Things) repository, so the full
-history of the project is kept.
+[@syamsathyan](https://github.com/syamsathyan).
 
 Related projects:
 * [Humano](https://github.com/Life-Continuum/Humano): a local language model that checks software terms against the Life-Continuum Terms. It uses this library.
 * [Life-Continuum Terms](https://github.com/Life-Continuum/life-continuum-terms): model terms for human data privacy, the reference of a compliance framework.
 
-Version 1.0.0 restarts the version numbers under the `org.lifecontinuum.tot` Maven group id and the `org.lifecontinuum` Java package, and needs JDK 22. The earlier releases were numbered 3.x and older (`com.flifi`), 4.0.0 (`org.humancontinuum`) and 5.1.0 (`org.lifecontinuum`, the same names as 1.0.0). They are superseded and kept on the Releases page for history only. Use 1.0.0 or newer.
+Maven group id: `org.lifecontinuum.tot`. Java package: `org.lifecontinuum.tot.commons`. Requires JDK 22 or newer.
 
 Thoughts-Of-Things (ToT Commons)
 ===================
@@ -41,7 +39,7 @@ Thoughts-Of-Things (ToT Commons)
 
 Requirements
 =====
-* JDK 22 or newer (from 1.0.0; the superseded 4.x release needed JDK 17). The `math.DenseVector` class uses the JDK Vector API, an incubator module, so code that loads it must be compiled and run with `--add-modules jdk.incubator.vector`.
+* JDK 22 or newer. The `math.DenseVector` class uses the JDK Vector API, an incubator module, so code that loads it must be compiled and run with `--add-modules jdk.incubator.vector`.
 * Maven 3.6.3 or newer (a Maven wrapper is included: `./mvnw`)
 * No runtime dependencies. JUnit 4.13.2 is used for tests only.
 
